@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados en vivo · Impulsa tu negocio con IA</title>
+<style>
+:root{--navy:#12305c;--gold:#f2b134;--ice:#eef3f9;--line:#d6e0ec;--ink:#1d2733;--slate:#5b6b82;--green:#1f9d6b;--red:#c8463d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-size:18px}
+header{background:var(--navy);color:#fff;padding:22px 32px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+header .k{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+header h1{font-size:32px;margin-top:4px}
+#upd{color:#dce5f0;font-size:15px}
+.tabs{display:flex;gap:8px;padding:16px 32px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-size:16px;cursor:pointer;color:var(--navy);font-weight:700}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:20px 32px 40px;max-width:1200px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+.kpi{background:var(--ice);border-radius:14px;padding:18px 20px}
+.kpi.dark{background:var(--navy);color:#fff}
+.kpi .v{font-size:46px;font-weight:700;color:var(--navy);line-height:1.1}
+.kpi.dark .v{color:#fff}
+.kpi .l{font-size:15px;color:var(--slate);margin-top:4px}
+.kpi.dark .l{color:#dce5f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h2{font-size:19px;color:var(--navy);margin-bottom:14px}
+.bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 48px;gap:10px;align-items:center;margin-bottom:10px;font-size:15.5px}
+.bar .t{height:22px;background:var(--ice);border-radius:6px;overflow:hidden}
+.bar .f{height:100%;background:var(--navy);border-radius:6px;transition:width .6s}
+.bar .f.gold{background:var(--gold)}.bar .f.green{background:var(--green)}.bar .f.red{background:var(--red)}
+.bar .n{font-weight:700;color:var(--navy);text-align:right}
+.empty{color:var(--slate);font-size:15px}
+.err{display:none;background:#fbecea;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+</style></head>
+<body>
+<header><div><div class="k">Impulsa tu negocio con IA · Resultados en vivo</div><h1 id="ttl">Encuesta inicial</h1></div><div id="upd">Cargando…</div></header>
+<div class="tabs"><button class="on" data-v="enc" type="button">Encuesta inicial</button><button data-v="jue" type="button">Juego de repaso</button></div>
+<main>
+<div class="err" id="err">No se pudieron cargar los resultados. Se reintentará en unos segundos.</div>
+<section class="view on" id="enc">
+<div class="kpis"><div class="kpi dark"><div class="v" id="e_total">0</div><div class="l">respuestas</div></div><div class="kpi"><div class="v" id="e_si">0 %</div><div class="l">ya ha usado IA</div></div><div class="kpi"><div class="v" id="e_no">0 %</div><div class="l">nunca ha usado IA</div></div></div>
+<div class="grid"><div class="card"><h2>¿Ha usado inteligencia artificial?</h2><div id="e_exp"></div></div><div class="card"><h2>Tipo de proveedor</h2><div id="e_emp"></div></div><div class="card" style="grid-column:1/-1"><h2>Tareas que más tiempo quitan</h2><div id="e_tar"></div></div></div>
+</section>
+<section class="view" id="jue">
+<div class="kpis"><div class="kpi dark"><div class="v" id="j_total">0</div><div class="l">participantes</div></div><div class="kpi"><div class="v" id="j_score">–</div><div class="l">puntaje promedio (de 8)</div></div><div class="kpi"><div class="v" id="j_util">–</div><div class="l">utilidad (de 5)</div></div><div class="kpi"><div class="v" id="j_sat">–</div><div class="l">satisfacción (de 5)</div></div></div>
+<div class="grid"><div class="card"><h2>% de aciertos por pregunta</h2><div id="j_ac"></div></div><div class="card"><h2>¿Aplicará lo aprendido en dos semanas?</h2><div id="j_ap"></div></div></div>
+</section>
+</main>
+<script>
+var URL_DATOS="https://script.google.com/macros/s/AKfycbypHtuQ_w3Dq6lIwkoehHFhDfEFmvq8utW9Ypuf6a-urj9_3cdDveMZWjyrU2GEGZiuTg/exec";
+var ORD={exp:["Nunca","Alguna vez, por curiosidad","Sí, en mi trabajo"],emp:["Persona natural","Microempresa","Pequeña empresa","Mediana empresa","Gran empresa"],tar:["Hacer cotizaciones","Responder clientes por correo o WhatsApp","Redactar o revisar documentos","Organizar información en Excel","Hacer publicaciones o material de ventas","Otra"],ap:["Muy probable","Probable","Poco probable","Nada probable"]};
+var PREG=["P1 Qué es un prompt","P2 Las cuatro partes","P3 Cifra en una cotización","P4 Herramienta para pliegos","P5 Qué no subir","P6 Limitación de la IA","P7 Términos de referencia","P8 Habilidad y WhatsApp"];
+function bars(id,obj,order,cls,pct){var el=document.getElementById(id);el.textContent="";var keys=order.slice();Object.keys(obj||{}).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)});var vals=keys.map(function(k){return Number((obj||{})[k]||0)});var max=pct?100:Math.max.apply(null,vals.concat([1]));if(!pct&&vals.every(function(v){return v===0})){var p=document.createElement("p");p.className="empty";p.textContent="Aún no hay respuestas.";el.appendChild(p);return}
+keys.forEach(function(k,i){var r=document.createElement("div");r.className="bar";var a=document.createElement("div");a.textContent=k;var t=document.createElement("div");t.className="t";var f=document.createElement("div");f.className="f "+(typeof cls==="function"?cls(k,vals[i]):(cls||""));f.style.width=(vals[i]/max*100)+"%";t.appendChild(f);var n=document.createElement("div");n.className="n";n.textContent=pct?Math.round(vals[i])+" %":vals[i];r.appendChild(a);r.appendChild(t);r.appendChild(n);el.appendChild(r)})}
+function set(id,v){document.getElementById(id).textContent=v}
+function render(d){document.getElementById("err").style.display="none";var e=d.encuesta||{},j=d.juego||{};var tot=e.total||0,ex=e.experiencia||{};set("e_total",tot);var no=ex["Nunca"]||0;set("e_no",tot?Math.round(no/tot*100)+" %":"0 %");set("e_si",tot?Math.round((tot-no)/tot*100)+" %":"0 %");
+bars("e_exp",ex,ORD.exp,function(k){return k==="Nunca"?"gold":""});bars("e_emp",e.empresa,ORD.emp);bars("e_tar",e.tareas,ORD.tar);
+set("j_total",j.total||0);var f=function(v){return j.total?(Math.round(v*10)/10).toString().replace(".",","):"–"};set("j_score",f(j.puntaje||0));set("j_util",f(j.utilidad||0));set("j_sat",f(j.satisfaccion||0));
+var ac={};PREG.forEach(function(p,i){ac[p]=j.total?(j.aciertos||[])[i]*100:0});if(j.total)bars("j_ac",ac,PREG,function(k,v){return v>=70?"green":v>=50?"gold":"red"},true);else{var el=document.getElementById("j_ac");el.textContent="";var p=document.createElement("p");p.className="empty";p.textContent="Aún no hay respuestas.";el.appendChild(p)}
+bars("j_ap",j.aplicara,ORD.ap,"green");set("upd","Actualizado "+new Date().toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · se actualiza solo")}
+var n=0;function load(){var cb="cb"+(++n);var s=document.createElement("script");var t=setTimeout(function(){document.getElementById("err").style.display="block";cleanup()},15000);function cleanup(){delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}window[cb]=function(d){clearTimeout(t);render(d);cleanup()};s.onerror=function(){clearTimeout(t);document.getElementById("err").style.display="block";cleanup()};s.src=URL_DATOS+"?callback="+cb+"&t="+Date.now();document.body.appendChild(s)}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===b.dataset.v)});set("ttl",b.textContent)}});
+if(location.hash==="#juego")document.querySelector('.tabs button[data-v="jue"]').click();
+load();setInterval(load,10000);
+</script>
+</body></html>

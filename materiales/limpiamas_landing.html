@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpia+ Servicios S.A.S. (empresa ficticia)</title>
+<style>
+  :root { --azul:#12305c; --verde:#1f9d6b; --claro:#eef4fa; --texto:#1d2733; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color:var(--texto); line-height:1.5; }
+  header { background:var(--azul); color:#fff; padding:52px 8% 60px; }
+  .marca { font-weight:700; font-size:22px; margin-bottom:32px; }
+  .marca span { color:#7fe0b6; }
+  h1 { font-size:40px; line-height:1.15; max-width:640px; }
+  header p { margin-top:14px; font-size:18px; max-width:580px; opacity:.9; }
+  .btn { display:inline-block; margin-top:26px; background:var(--verde); color:#fff; text-decoration:none; padding:14px 26px; border-radius:8px; font-weight:600; }
+  section { padding:52px 8%; }
+  h2 { font-size:28px; color:var(--azul); margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .card { background:var(--claro); border-radius:12px; padding:24px; }
+  .card h3 { color:var(--azul); margin-bottom:8px; font-size:19px; }
+  .producto { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; background:var(--claro); border-radius:16px; padding:32px; }
+  .precio { font-size:34px; font-weight:700; color:var(--verde); margin:10px 0; }
+  .frasco { height:220px; border-radius:16px; background:linear-gradient(160deg,#b9a4f5,#6c55d8); display:grid; place-items:center; color:#fff; font-weight:700; font-size:22px; }
+  ul.ventajas { list-style:none; display:grid; gap:12px; }
+  ul.ventajas li::before { content:"✓ "; color:var(--verde); font-weight:700; }
+  .cta { text-align:center; background:var(--azul); color:#fff; }
+  .cta h2 { color:#fff; }
+  footer { background:#0b1f3d; color:#cfd8e3; padding:26px 8%; font-size:14px; }
+  .aviso { margin-top:6px; opacity:.7; }
+  @media (max-width:700px){ .producto{grid-template-columns:1fr;} h1{font-size:30px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Limpia<span>+</span> Servicios</div>
+  <h1>Espacios limpios, clientes tranquilos</h1>
+  <p>Aseo y cafetería para oficinas, colegios y universidades en Cúcuta. Cotizamos en 24 horas.</p>
+  <a class="btn" href="#contacto">Escríbenos por WhatsApp</a>
+</header>
+<section>
+  <h2>Servicios</h2>
+  <div class="grid">
+    <div class="card"><h3>Aseo por horas</h3><p>Personal capacitado cuando lo necesitas, en oficinas y colegios.</p></div>
+    <div class="card"><h3>Cafetería</h3><p>Atención de cafetería para tu equipo y tus visitantes.</p></div>
+    <div class="card"><h3>Venta de insumos</h3><p>Productos de aseo con entrega en 48 horas.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Producto destacado</h2>
+  <div class="producto">
+    <div class="frasco">Desinfectante 4 L · lavanda</div>
+    <div>
+      <h3>Desinfectante multiusos Limpia+ de 4 litros</h3>
+      <p>Aroma lavanda. Elimina el 99,9 % de gérmenes según la ficha del fabricante y rinde hasta 40 litros diluido.</p>
+      <div class="precio">$38.000</div>
+      <a class="btn" href="#contacto">Pídelo por WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Por qué elegirnos</h2>
+  <ul class="ventajas">
+    <li>Cotización en 24 horas</li>
+    <li>Pago a 30 días para empresas</li>
+    <li>Personal capacitado</li>
+  </ul>
+</section>
+<section class="cta" id="contacto">
+  <h2>¿Hablamos?</h2>
+  <p>WhatsApp 300 000 0000 · ventas@limpiamas.example</p>
+  <a class="btn" href="#contacto">Escríbenos por WhatsApp</a>
+</section>
+<footer>
+  <div>Limpia+ Servicios S.A.S. · Cúcuta, Norte de Santander · Lunes a viernes de 7:00 a. m. a 5:00 p. m.; sábados de 8:00 a. m. a 12:00 m.</div>
+  <div class="aviso">Empresa y datos ficticios, creados para el taller «Impulsa tu negocio con IA». En una página real, el botón enlazaría al número de WhatsApp de la empresa.</div>
+</footer>
+</body>
+</html>

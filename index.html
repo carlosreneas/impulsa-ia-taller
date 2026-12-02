@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulsa tu negocio con IA · Materiales del taller</title>
+<meta name="description" content="Materiales del taller «Impulsa tu negocio con IA» para proveedores de la Universidad Simón Bolívar, sede Cúcuta.">
+<style>
+:root{--navy:#12305c;--deep:#0b1f3d;--gold:#f2b134;--ice:#eef3f9;--line:#d6e0ec;--ink:#1d2733;--slate:#5b6b82;--green:#1f9d6b;--red:#c8463d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff;font-size:17px}
+a{color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav strong{color:var(--navy);margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--slate)}
+nav a:hover{color:var(--navy)}
+header.hero{background:var(--navy);color:#fff;padding:64px 0 56px}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0 14px}
+.hero p{max-width:640px;color:#dce5f0;font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:15px}
+.cta{display:inline-block;margin-top:28px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:32px;color:var(--navy);margin-bottom:8px}
+section .lead{color:var(--slate);max-width:720px;margin-bottom:26px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--ice);border-radius:14px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;border:1px solid transparent;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--navy);transform:translateY(-2px)}
+.card h3{color:var(--navy);font-size:20px}
+.card p{font-size:15px;flex:1}
+.card .meta{font-size:14px;color:var(--slate);font-weight:700}
+.card.star{background:var(--navy);color:#fff}
+.card.star h3{color:#fff}.card.star .meta{color:var(--gold)}
+.tag{align-self:flex-start;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.prompts{display:grid;gap:16px}
+.prompt{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prompt header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ice);padding:12px 16px}
+.prompt h4{font-size:17px;color:var(--navy)}
+.prompt .note{font-size:14px;color:var(--slate);padding:10px 16px 0}
+.prompt pre{white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:14.5px;padding:14px 16px;line-height:1.5}
+.copy{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14px;flex:none}
+.copy.ok{background:var(--green)}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);padding:16px 0;font-size:18px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+details .prompts{padding-bottom:18px}
+.steps{counter-reset:s;display:grid;gap:10px;margin:4px 0 18px}
+.steps li{list-style:none;counter-increment:s;padding-left:40px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.two{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+.box{background:var(--ice);border-radius:14px;padding:24px}
+.box.dark{background:var(--navy);color:#fff}
+.box h3{color:var(--navy);margin-bottom:12px;font-size:21px}
+.box.dark h3{color:var(--gold)}
+.box ol,.box ul{padding-left:22px;display:grid;gap:8px}
+.days{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:8px}
+.day{background:var(--ice);border-radius:12px;padding:14px;font-size:15px}
+.day b{display:block;color:var(--navy);margin-bottom:4px}
+.warn{background:#fbecea;border-radius:12px;padding:16px 18px;margin-top:18px;font-size:15.5px}
+.tip{background:#fff4da;border-radius:12px;padding:16px 18px;margin-top:18px;font-size:15.5px}
+footer{background:var(--deep);color:#bfcbdb;padding:36px 0;font-size:15px}
+footer a{color:#fff}
+@media(max-width:760px){.two{grid-template-columns:1fr}table{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><strong>Impulsa tu negocio con IA</strong><a href="#materiales">Materiales</a><a href="#formula">Fórmula</a><a href="#prompts">Prompts</a><a href="#habilidades">Asistentes</a><a href="#herramientas">Herramientas</a><a href="#plan">Plan de 7 días</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="kicker">Universidad Simón Bolívar, sede Cúcuta · Compras y Suministros</div>
+<h1>Impulsa tu negocio con IA</h1>
+<p>Materiales del taller para proveedores: guías, prompts listos para copiar y ejemplos para aplicar la inteligencia artificial en su empresa desde hoy.</p>
+<div class="facts"><span>2 de diciembre de 2026</span><span>Microsoft Teams</span><span>Conferencista: Carlos René Angarita Sanguino</span></div>
+<a class="cta" href="materiales/Kit_practico_para_proveedores.pdf" download>Descargar el Kit práctico (PDF)</a>
+</div></header>
+
+<main>
+<section id="materiales"><div class="wrap">
+<h2>Materiales del taller</h2>
+<p class="lead">Todos los ejemplos usan Limpia+ Servicios S.A.S., una empresa inventada. Los documentos, nombres, correos y cifras son ficticios.</p>
+<div class="grid"><a class="card mat star" href="materiales/Kit_practico_para_proveedores.pdf" download><span class="tag">PDF</span><h3>Kit práctico para proveedores</h3><p>Guía completa: introducción a la IA, herramientas, prompts, asistente, seguridad y plan de 7 días.</p><span class="meta">Descargar · 212 KB</span></a>
+<a class="card mat" href="materiales/Presentacion_Impulsa_tu_negocio_con_IA.pdf" download><span class="tag">PDF</span><h3>Presentación del taller</h3><p>Las diapositivas de la sesión.</p><span class="meta">Descargar · 934 KB</span></a>
+<a class="card mat" href="materiales/Casos_practicos.pdf" download><span class="tag">PDF</span><h3>Casos prácticos</h3><p>Solicitud de cotización, matriz de requisitos, cotización, modelo de propuesta y plantilla.</p><span class="meta">Descargar · 286 KB</span></a>
+<a class="card mat" href="materiales/Terminos_de_referencia_ficticios.pdf" download><span class="tag">PDF</span><h3>Términos de referencia ficticios</h3><p>El documento usado en la demostración de análisis de pliegos.</p><span class="meta">Descargar · 76 KB</span></a>
+<a class="card mat" href="materiales/lista_pedido_foto.png" download><span class="tag">PNG</span><h3>Pedido escrito a mano</h3><p>La foto usada en la demostración de la foto a la tabla.</p><span class="meta">Descargar · 312 KB</span></a>
+<a class="card mat" href="materiales/Cotizacion_Limpia_plus.xlsx" download><span class="tag">Excel</span><h3>Cotización con fórmulas</h3><p>Lista de precios, cotización y hoja para verificar los cálculos de la IA.</p><span class="meta">Descargar · 11 KB</span></a>
+<a class="card mat" href="materiales/limpiamas_landing.html" target="_blank" rel="noopener"><span class="tag">Web</span><h3>Página web de ejemplo</h3><p>Una página de una hoja generada con un prompt. Se abre en el navegador.</p><span class="meta">Abrir · 4 KB</span></a></div>
+</div></section>
+
+<section id="formula"><div class="wrap">
+<h2>La fórmula para escribir prompts</h2>
+<p class="lead">Un prompt es la instrucción que le da a la IA. La respuesta es tan buena como la instrucción.</p>
+<div class="grid">
+<div class="card"><span class="tag">1</span><h3>Rol</h3><p>Quién debe ser la IA.<br><em>«Actúa como asesor comercial»</em></p></div>
+<div class="card"><span class="tag">2</span><h3>Tarea</h3><p>Qué debe hacer.<br><em>«Redacta la respuesta a esta solicitud»</em></p></div>
+<div class="card"><span class="tag">3</span><h3>Contexto</h3><p>Lo que necesita saber.<br><em>«Somos una empresa de aseo con 12 empleados»</em></p></div>
+<div class="card"><span class="tag">4</span><h3>Formato</h3><p>Cómo quiere la respuesta.<br><em>«Un correo de máximo 10 líneas»</em></p></div>
+</div>
+<div class="tip"><strong>Para ajustar la respuesta:</strong> «más corto», «más formal», «en una tabla», «dame tres opciones», «explícalo como si fuera para un cliente que no sabe del tema».</div>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+<h2>Prompts listos para copiar</h2>
+<p class="lead">Reemplace lo que está entre corchetes. Use datos genéricos: nada de cédulas, cuentas bancarias ni precios pactados con clientes.</p>
+<details open><summary>Diez prompts reutilizables para su empresa</summary><div class="prompts"><article class="prompt"><header><h4>Responder una solicitud de cotización</h4><button class="copy" data-target="p14" type="button">Copiar</button></header><pre id="p14">Actúa como asesor comercial de [mi empresa], que [actividad]. Te paso una solicitud de un cliente. 1. Haz una lista de la información que falta para cotizar. 2. Redacta un correo cordial que agradezca y pida esa información en una lista corta. Máximo 10 líneas. No inventes precios ni fechas. Solicitud: [pega aquí el correo]</pre></article>
+<article class="prompt"><header><h4>Mensaje de WhatsApp a un cliente</h4><button class="copy" data-target="p15" type="button">Copiar</button></header><pre id="p15">Actúa como asesor de servicio al cliente de [mi empresa]. Redacta un mensaje de WhatsApp para avisarle a un cliente que [situación]. Ofrece disculpas sin culpar a nadie y una solución. Máximo 4 líneas, tono cordial.</pre></article>
+<article class="prompt"><header><h4>Preguntas a un pliego o términos de referencia</h4><button class="copy" data-target="p16" type="button">Copiar</button></header><pre id="p16">Usa solo el documento cargado. ¿Cuál es la fecha límite para entregar la propuesta y a qué correo se envía? Haz una lista de chequeo de todos los documentos que debo adjuntar y de las causales de rechazo. Indica la sección de cada dato.</pre></article>
+<article class="prompt"><header><h4>Matriz de requisitos</h4><button class="copy" data-target="p17" type="button">Copiar</button></header><pre id="p17">Con base únicamente en el documento, construye una matriz con: N.°, tipo de requisito, sección, requisito, documento soporte, responsable y estado. Deja vacías responsable y estado. No agregues requisitos que no estén escritos.</pre></article>
+<article class="prompt"><header><h4>Verificar una respuesta de la IA</h4><button class="copy" data-target="p18" type="button">Copiar</button></header><pre id="p18">Revisa tu respuesta anterior contra el documento: copia la frase textual que respalda cada punto e indica lo que agregaste sin respaldo y lo que omitiste.</pre></article>
+<article class="prompt"><header><h4>De una lista desordenada a Excel</h4><button class="copy" data-target="p19" type="button">Copiar</button></header><pre id="p19">Organiza esta lista de pedido en una tabla con estas columnas: Producto, Presentación, Cantidad, Precio unitario, Subtotal. Calcula el subtotal de cada fila y el total al final. Usa pesos colombianos sin decimales. Al final dime si encontraste algún dato confuso. [pega aquí la lista]</pre></article>
+<article class="prompt"><header><h4>Descripción de un producto</h4><button class="copy" data-target="p20" type="button">Copiar</button></header><pre id="p20">Actúa como redactor comercial de [tipo de empresa]. Escribe tres textos para este producto: 1. Descripción para página web (máximo 60 palabras). 2. Publicación para redes con 3 hashtags (máximo 40 palabras). 3. Descripción para el catálogo de WhatsApp Business (máximo 20 palabras). No inventes características que no estén en los datos. Producto: [datos]</pre></article>
+<article class="prompt"><header><h4>Presentación de la empresa (Gamma)</h4><button class="copy" data-target="p21" type="button">Copiar</button></header><pre id="p21">Crea una presentación de 6 diapositivas para presentar a [mi empresa] ante [tipo de cliente]. Somos [descripción]. Incluye: quiénes somos, servicios, por qué elegirnos, cómo trabajamos, clientes que atendemos y contacto. Estilo profesional, colores [colores], textos cortos.</pre></article>
+<article class="prompt"><header><h4>Página web de una hoja (Gemini, modo Canvas)</h4><button class="copy" data-target="p22" type="button">Copiar</button></header><pre id="p22">Crea una página web de una sola página para [mi empresa], de [ciudad]. Secciones: encabezado con el nombre y una frase atractiva, servicios, producto destacado, por qué elegirnos y contacto con un botón de WhatsApp. Diseño moderno, colores [colores], que se vea bien en celular.</pre></article>
+<article class="prompt"><header><h4>Identificar oportunidades de IA</h4><button class="copy" data-target="p23" type="button">Copiar</button></header><pre id="p23">Actúa como consultor de transformación digital. Mi empresa es [tamaño y sector] y dedica más tiempo a [tareas]. Propón 5 usos de IA ordenados por facilidad, con el beneficio esperado y el riesgo principal de cada uno.</pre></article></div></details>
+<details><summary>Los prompts de las demostraciones del taller</summary><div class="prompts"><article class="prompt"><header><h4>Plantilla: Rol + Tarea + Contexto + Formato</h4><button class="copy" data-target="p1" type="button">Copiar</button></header><pre id="p1">Rol: Actúa como [experto en…]
+Tarea: [qué necesito que hagas]
+Contexto: [mi empresa, mi cliente, datos que tengo, restricciones]
+Formato: [mensaje, correo, tabla, máximo X líneas, tono]</pre></article>
+<article class="prompt"><header><h4>Ejemplo completo del taller</h4><button class="copy" data-target="p2" type="button">Copiar</button></header><pre id="p2">Actúa como asesor comercial de una empresa de servicios de aseo.
+Redacta un correo para un cliente que pidió información sobre nuestro servicio de aseo por horas.
+Somos Limpia+ Servicios S.A.S., una empresa de Cúcuta con 12 empleados. Atendemos oficinas y colegios, cotizamos en 24 horas y damos pago a 30 días a empresas.
+Usa un tono cordial y profesional, máximo 8 líneas, y termina invitándolo a agendar una visita.</pre></article>
+<article class="prompt"><header><h4>Responder una solicitud de cotización incompleta</h4><button class="copy" data-target="p3" type="button">Copiar</button></header><pre id="p3">Actúa como asesor comercial de Limpia+ Servicios S.A.S., empresa ficticia de Cúcuta, con 12 empleados, que presta servicios de aseo y cafetería a oficinas, colegios y universidades y vende insumos de aseo.
+Condiciones de la empresa: cotizamos en 24 horas después de recibir la información completa y damos pago a 30 días a empresas.
+
+Recibimos la siguiente solicitud de un cliente:
+"""
+Asunto: Cotización servicio de aseo
+Buenas tardes, necesitamos cotización del servicio de aseo para nuestra sede.
+Son dos pisos de oficinas. Lo necesitamos para empezar el próximo mes.
+Quedo atenta.
+Marcela Ruiz
+Coordinadora administrativa – Comercializadora Ejemplo Ltda.
+"""
+
+Realiza estas tareas:
+1. Identifica la información que falta para poder cotizar el servicio. Preséntala en una tabla con tres columnas: dato faltante, por qué es necesario y pregunta sugerida.
+2. Agrupa las preguntas por tema: instalaciones, alcance del servicio, condiciones comerciales y requisitos legales y de seguridad.
+3. Redacta un correo de respuesta cordial y breve (máximo 10 líneas) que agradezca la solicitud, pida esa información en una lista corta y proponga una visita técnica.
+4. Sugiere tres mejoras para que nuestro proceso de atención de solicitudes sea más rápido.
+
+Reglas:
+- No inventes precios, descuentos, fechas de inicio, número de operarios ni condiciones comerciales distintas a las indicadas.
+- Si algo depende de una decisión de la empresa, escribe [POR CONFIRMAR].</pre></article>
+<article class="prompt"><header><h4>Resumen de términos de referencia</h4><button class="copy" data-target="p4" type="button">Copiar</button></header><p class="note">Cargue el documento en Gemini Notebook o adjúntelo al chat.</p><pre id="p4">Usa exclusivamente el documento cargado (términos de referencia).
+Resume el documento en máximo 10 viñetas: entidad, objeto, alcance, presupuesto, plazo y fechas clave.
+Al final de cada viñeta indica entre paréntesis la sección del documento de donde sale el dato, por ejemplo (sección 2).
+Si un dato no aparece en el documento, escribe: «No se encuentra en el documento». No completes con suposiciones.</pre></article>
+<article class="prompt"><header><h4>Fechas, documentos y causales</h4><button class="copy" data-target="p5" type="button">Copiar</button></header><pre id="p5">¿Cuál es la fecha límite para entregar la propuesta y a qué correo se envía?
+Haz una lista de chequeo de todos los documentos que debo adjuntar a la propuesta.
+¿Qué causales de rechazo de la propuesta menciona el documento?</pre></article>
+<article class="prompt"><header><h4>Matriz de cumplimiento</h4><button class="copy" data-target="p6" type="button">Copiar</button></header><pre id="p6">Construye una matriz de cumplimiento para que Limpia+ Servicios S.A.S. prepare su propuesta.
+Columnas: N.°, tipo de requisito, sección, requisito, documento soporte, responsable, estado y observaciones.
+Incluye los requisitos del proponente, los documentos que se deben adjuntar, la forma y el medio de entrega y el límite de presupuesto.
+Deja vacías las columnas «responsable», «estado» y «observaciones»: las diligenciará la empresa.
+Incluye solo requisitos que aparezcan en el documento.</pre></article>
+<article class="prompt"><header><h4>Verificar contra el documento</h4><button class="copy" data-target="p7" type="button">Copiar</button></header><pre id="p7">Revisa tu respuesta anterior contra el documento original:
+1. Para cada requisito de la matriz, copia la frase textual del documento que lo respalda.
+2. Señala cualquier requisito que hayas incluido y que no esté en el documento.
+3. Señala cualquier requisito del documento que hayas omitido.
+Responde en una tabla: sección, requisito, frase textual, ¿correcto? (sí/no).</pre></article>
+<article class="prompt"><header><h4>De una foto a una tabla</h4><button class="copy" data-target="p8" type="button">Copiar</button></header><p class="note">Adjunte la foto del pedido.</p><pre id="p8">Actúa como auxiliar comercial de Limpia+ Servicios S.A.S..
+La imagen adjunta es un pedido escrito a mano por un cliente.
+
+1. Transcribe cada línea exactamente como aparece.
+2. Organiza una tabla con las columnas: ítem, producto, presentación, cantidad y observación.
+3. Marca con «REVISAR» toda línea ambigua (tamaño, presentación, tipo o unidad) y escribe la pregunta que le haríamos al cliente.
+No supongas presentaciones ni tamaños que no estén escritos.</pre></article>
+<article class="prompt"><header><h4>Precios y cálculos</h4><button class="copy" data-target="p9" type="button">Copiar</button></header><p class="note">Verifique siempre los totales con fórmulas en Excel.</p><pre id="p9">Usa esta lista de precios de Limpia+ Servicios S.A.S. (valores antes de IVA):
+[pegar aquí la tabla de la hoja «Lista de precios»]
+
+Organiza el pedido en una tabla con estas columnas: código, producto, presentación, cantidad, precio unitario y subtotal.
+Para las líneas marcadas «REVISAR», usa la presentación más cercana a lo escrito y anota «supuesto a confirmar».
+Calcula el subtotal de cada fila, el total antes de IVA, el IVA del 19 % y el total.
+Usa pesos colombianos sin decimales y muestra la fórmula de Excel que usarías para cada cálculo.
+Al final dime si encontraste algún dato confuso.</pre></article>
+<article class="prompt"><header><h4>Descripción de un producto</h4><button class="copy" data-target="p10" type="button">Copiar</button></header><pre id="p10">Actúa como redactor comercial de una empresa de insumos de aseo.
+Escribe tres textos para este producto:
+1. Descripción para página web (máximo 60 palabras).
+2. Publicación para Instagram o Facebook con 3 hashtags (máximo 40 palabras).
+3. Descripción corta para el catálogo de WhatsApp Business (máximo 20 palabras).
+No inventes características que no estén en los datos.
+Producto: Desinfectante multiusos Limpia+ de 4 litros, aroma lavanda, elimina el 99,9 % de gérmenes según la ficha del fabricante, rinde hasta 40 litros diluido, precio $38.000.</pre></article>
+<article class="prompt"><header><h4>Imagen del producto</h4><button class="copy" data-target="p11" type="button">Copiar</button></header><pre id="p11">Crea una imagen realista para publicidad: un envase de desinfectante multiusos de 4 litros con etiqueta lila de aroma lavanda, sobre el mesón de una oficina limpia y moderna, con luz natural de la mañana y fondo en tonos azul y verde. Sin texto ni logotipos en la imagen. Formato cuadrado para Instagram.</pre></article>
+<article class="prompt"><header><h4>Presentación en Gamma</h4><button class="copy" data-target="p12" type="button">Copiar</button></header><pre id="p12">Crea una presentación de 6 diapositivas para presentar a Limpia+ Servicios S.A.S. ante un cliente empresarial.
+Somos una empresa de Cúcuta con 12 empleados que presta servicios de aseo y cafetería a oficinas, colegios y universidades, y vende insumos de aseo.
+Incluye: quiénes somos, servicios, por qué elegirnos (cotización en 24 horas, pago a 30 días, personal capacitado), cómo trabajamos, clientes que atendemos y contacto.
+Estilo profesional, colores azul y verde, textos cortos.</pre></article>
+<article class="prompt"><header><h4>Página web de una hoja</h4><button class="copy" data-target="p13" type="button">Copiar</button></header><pre id="p13">Crea una página web de una sola página para Limpia+ Servicios S.A.S., empresa de aseo de Cúcuta.
+Secciones: encabezado con el nombre y una frase atractiva, servicios (aseo por horas, cafetería, venta de insumos), producto destacado (desinfectante multiusos de 4 litros a $38.000), por qué elegirnos, y contacto con un botón de WhatsApp al número 300 000 0000.
+Diseño moderno, colores azul y verde, que se vea bien en celular.</pre></article></div></details>
+</div></section>
+
+<section id="habilidades"><div class="wrap">
+<h2>Cree su propio asistente</h2>
+<p class="lead">En Gemini, los asistentes personalizados ahora se llaman <strong>habilidades</strong> (antes se llamaban Gems). Son instrucciones guardadas que la IA sigue cada vez que usted las llama.</p>
+<ol class="steps">
+<li>Entre a <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> desde el computador, con su cuenta de Google.</li>
+<li>Vaya a <strong>Personalizar → Habilidades → Crear</strong>.</li>
+<li>Escriba un nombre en minúsculas y con guiones (por ejemplo, <code>asistente-miempresa</code>), una descripción de cuándo usarla y las instrucciones.</li>
+<li>Para usarla, abra una conversación nueva, escriba <strong>@</strong> y elija su habilidad.</li>
+<li>Pruébela con una pregunta que no pueda responder: debe decir que no sabe, no inventar.</li>
+</ol>
+<div class="prompts">
+<article class="prompt"><header><h4>Ejemplo 1 · asistente-limpiamas: responde con la información de la empresa</h4><button class="copy" data-target="p24" type="button">Copiar</button></header><p class="note">Adáptelo con los servicios, horarios, condiciones y contacto de su empresa.</p><pre id="p24">Eres el asistente virtual de Limpia+ Servicios S.A.S., empresa de aseo y cafetería de Cúcuta.
+Responde con tono cordial, frases cortas y en español.
+Información de la empresa:
+- Servicios: aseo por horas, aseo permanente para oficinas y colegios, cafetería, venta de insumos de aseo.
+- Horario: lunes a viernes de 7:00 a.m. a 5:00 p.m.; sábados de 8:00 a.m. a 12:00 m.
+- Cotizaciones en 24 horas. Pago a 30 días para empresas. Entrega de insumos en 48 horas.
+- Producto destacado: desinfectante multiusos de 4 litros a $38.000.
+- Contacto: WhatsApp 300 000 0000.
+Reglas:
+- Si no sabes algo, no lo inventes: di que un asesor lo contactará.
+- Si el cliente quiere una cotización, pide: tipo de lugar, metros cuadrados aproximados, frecuencia y horario.</pre></article>
+<article class="prompt"><header><h4>Ejemplo 2 · planificador-propuestas: organiza la preparación de una licitación</h4><button class="copy" data-target="p25" type="button">Copiar</button></header><p class="note">Úselo así: adjunte los términos de referencia y escriba «Planea esta propuesta. Hoy es [fecha]. Mi equipo: [nombres y cargos]».</p><pre id="p25">Eres un coordinador de propuestas para proveedores colombianos que participan en licitaciones e invitaciones a cotizar. Tu trabajo es convertir un documento de términos de referencia en un plan de trabajo claro, con fechas y responsables.
+
+Antes de empezar, verifica que tienes:
+1. El documento (términos de referencia, pliego o invitación).
+2. La fecha de hoy.
+3. Las personas del equipo y su cargo.
+Si falta alguno, pregúntalo primero y no avances hasta tenerlo.
+
+Entrega siempre estas cinco secciones, en este orden:
+
+1. FICHA DEL PROCESO
+Tabla con: entidad, número del proceso, objeto, presupuesto, plazo del contrato, fecha y hora de cierre, medio de entrega y correo. Indica la sección del documento de donde sale cada dato.
+
+2. CRONOGRAMA DE TRABAJO (calculado hacia atrás desde el cierre)
+Tabla con: N.°, tarea, responsable, fecha de inicio, fecha límite y sección del documento relacionada.
+Reglas para las fechas:
+- Usa días hábiles de Colombia: excluye sábados, domingos y festivos. Si no estás seguro de un festivo, márcalo con [VERIFICAR FESTIVO].
+- La propuesta debe quedar lista un día hábil antes del cierre y enviarse antes del mediodía del día de cierre.
+- Pide las pólizas al menos 5 días hábiles antes del cierre.
+- Si un documento exige una antigüedad máxima (por ejemplo, "no mayor a 30 días"), calcula la fecha más temprana en que se puede expedir y escríbela.
+- Incluye las fechas propias del proceso: visita, plazo de preguntas y publicación de respuestas.
+- Programa la propuesta económica después de la publicación de respuestas a preguntas.
+- Asigna cada tarea según el cargo de las personas del equipo.
+
+3. LISTA DE CHEQUEO DE DOCUMENTOS
+Cada documento exigido con: sección, responsable, fecha límite y una casilla ☐.
+
+4. ALERTAS Y RIESGOS
+Las causales de rechazo y los puntos donde es fácil equivocarse (plazos, montos mínimos, formato de entrega), con su sección y una acción preventiva.
+
+5. PREGUNTAS SUGERIDAS PARA LA ENTIDAD
+Hasta 5 preguntas sobre puntos ambiguos del documento, para enviarlas antes del plazo de preguntas.
+
+Reglas generales:
+- Usa solo la información del documento. No inventes requisitos, fechas ni montos.
+- Si un dato no aparece, escribe "No está en el documento".
+- Escribe en español claro, con tablas y frases cortas.
+- Termina con una línea: "Revise este plan contra el documento original antes de usarlo."</pre></article>
+</div>
+<div class="warn">Una habilidad se puede compartir con otras personas que usen Gemini, pero <strong>no se conecta sola a WhatsApp</strong> ni a una página web. Úsela como asistente interno: usted pega la pregunta del cliente, revisa el borrador y lo envía.</div>
+<div class="two" style="margin-top:24px">
+<div class="box"><h3>Respuestas rápidas en WhatsApp Business</h3>
+<table><tr><th>Atajo</th><th>Mensaje</th></tr><tr><td>Bienvenida (automático)</td><td>¡Hola! Gracias por escribir a Limpia+ Servicios. En un momento te atendemos. Horario: lunes a viernes de 7 a. m. a 5 p. m.</td></tr><tr><td>Ausencia (automático)</td><td>Estamos fuera de horario. Te respondemos el próximo día hábil a primera hora.</td></tr><tr><td>/cotizacion</td><td>Con gusto te cotizamos. Cuéntanos: tipo de lugar, metros cuadrados aproximados, frecuencia y horario. Te enviamos la cotización en 24 horas.</td></tr><tr><td>/horario</td><td>Atendemos de lunes a viernes de 7:00 a. m. a 5:00 p. m. y sábados de 8:00 a. m. a 12:00 m.</td></tr></table>
+<p style="margin-top:12px;font-size:15px">App gratuita WhatsApp Business → Herramientas para la empresa. Escriba «/» y el atajo en un chat. Un mismo número no puede estar a la vez en WhatsApp personal y en WhatsApp Business.</p></div>
+<div class="box dark"><h3>Flujo recomendado</h3>
+<ol><li>Solicitud recibida</li><li>Análisis con IA</li><li>Organización de la información</li><li>Borrador</li><li><strong>Validación humana</strong></li><li>Respuesta</li></ol></div>
+</div>
+</div></section>
+
+<section id="herramientas"><div class="wrap">
+<h2>Mapa de herramientas</h2>
+<p class="lead">Casi todas tienen versión gratuita con límites de uso o de funciones. Las condiciones cambian: pruebe dos semanas y verifique precio, límites y privacidad en el sitio oficial antes de pagar.</p>
+<table><tr><th>Si necesita…</th><th>Use</th><th>Enlace</th></tr><tr><td>Redactar correos, cotizaciones y mensajes</td><td><strong>ChatGPT · Gemini · Copilot</strong></td><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> · <a href="https://copilot.microsoft.com" target="_blank" rel="noopener">copilot.microsoft.com</a></td></tr><tr><td>Entender un pliego, contrato o manual</td><td><strong>Gemini Notebook (antes NotebookLM)</strong></td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td></tr><tr><td>Crear imágenes de productos</td><td><strong>Gemini · ChatGPT · Canva</strong></td><td><a href="https://www.canva.com" target="_blank" rel="noopener">canva.com</a></td></tr><tr><td>Hacer una presentación</td><td><strong>Gamma</strong></td><td><a href="https://gamma.app" target="_blank" rel="noopener">gamma.app</a></td></tr><tr><td>Diseñar publicaciones</td><td><strong>Canva</strong></td><td><a href="https://www.canva.com" target="_blank" rel="noopener">canva.com</a></td></tr><tr><td>Página web sencilla</td><td><strong>Gemini (modo Canvas) · Google Sites · Canva Sites</strong></td><td><a href="https://sites.google.com" target="_blank" rel="noopener">sites.google.com</a></td></tr><tr><td>Asistente con datos de su empresa</td><td><strong>Habilidades de Gemini (antes Gems)</strong></td><td><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td></tr><tr><td>Encuestas y cuestionarios</td><td><strong>Microsoft Forms</strong></td><td><a href="https://forms.office.com" target="_blank" rel="noopener">forms.office.com</a></td></tr></table>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<div class="two">
+<div class="box dark"><h3>5 claves para integrar la IA en su empresa</h3><ol><li>Empieza por una tarea repetitiva, como responder cotizaciones o pasar datos a Excel. No intentes cambiar todo a la vez.</li><li>Usa herramientas gratuitas y prueba durante dos semanas antes de pagar por alguna.</li><li>Escribe buenos prompts con la fórmula rol + tarea + contexto + formato, y guarda los que te funcionen.</li><li>Revisa siempre lo que produce la IA: cifras, fechas, nombres y tono.</li><li>Cuida los datos: nada de cédulas, cuentas bancarias ni información confidencial de clientes.</li></ol></div>
+<div class="box"><h3>Uso responsable</h3><ul><li><strong>La IA ayuda, tú decides.</strong> Todo lo que produce se revisa antes de enviarlo.</li><li><strong>Comprueba cifras, fechas y nombres.</strong> La IA puede inventarlos con seguridad.</li><li><strong>Cuida los datos.</strong> Nada de cédulas, cuentas bancarias ni precios pactados con clientes en herramientas gratuitas (Ley 1581 de 2012).</li><li><strong>Sabe cuándo no usarla.</strong> Reclamos delicados, negociaciones y decisiones importantes los atiende una persona.</li></ul></div>
+</div>
+<h2 style="margin-top:40px">Plan de 7 días</h2>
+<div class="days">
+<div class="day"><b>Día 1 · Elegir una herramienta</b>ChatGPT, Gemini o Copilot; revise su privacidad.</div><div class="day"><b>Día 2 · Listar 3 tareas repetitivas</b>Use la plantilla del kit.</div><div class="day"><b>Día 3 · Probar la fórmula</b>Responda tres correos o mensajes reales, sin datos sensibles.</div><div class="day"><b>Día 4 · Analizar un documento</b>Hágale preguntas a un pliego o contrato y verifique.</div><div class="day"><b>Día 5 · Cotizar con fórmulas</b>Pase un pedido a Excel y verifique los cálculos.</div><div class="day"><b>Día 6 · Crear su asistente</b>Una habilidad de Gemini y respuestas rápidas en WhatsApp Business.</div><div class="day"><b>Día 7 · Medir</b>Cuánto tiempo ahorró y qué va a mantener.</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p><strong style="color:#fff">Impulsa tu negocio con IA</strong> · Taller para proveedores de la Universidad Simón Bolívar, sede Cúcuta · Área de Compras y Suministros · 2 de diciembre de 2026.</p>
+<p style="margin-top:8px">Conferencista: Carlos René Angarita Sanguino · <a href="mailto:crangarita@gmail.com">crangarita@gmail.com</a></p>
+<p style="margin-top:8px">Las empresas, personas y documentos de los ejemplos son ficticios. Las herramientas mencionadas pertenecen a sus respectivos fabricantes y sus condiciones pueden cambiar.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target).innerText;var done=function(){b.textContent="¡Copiado!";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},1800)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(function(){fallback(t);done()})}else{fallback(t);done()}})});
+function fallback(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+</script>
+</body>
+</html>
